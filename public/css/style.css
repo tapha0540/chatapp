@@ -1,0 +1,246 @@
+:root {
+  --primary-color: #0099ff;
+  --accent-color: #ff6600;
+  --white: #fdf6f6;
+  --black: #000000;
+  --text-color: var(--black);
+  --background-color: var(--white);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: min(100vw, 100dvw);
+  height: min(100vh, 100dvh);
+  background-color: var(--background-color);
+  overflow: hidden;
+}
+
+header {
+  width: 100%;
+  padding: 3px 5px;
+  background-color: var(--background-color);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  border-bottom: 1px solid var(--accent-color);
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  column-gap: 15px;
+  text-decoration: none;
+}
+
+.logo-img {
+  width: 60px;
+  height: 60px;
+}
+
+.logo-text {
+  color: var(--primary-color);
+}
+
+.header-nav-ul {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  column-gap: 15px;
+  list-style: none;
+  padding: 10px;
+}
+
+nav a {
+  outline: none;
+  text-decoration: none;
+  color: var(--white);
+}
+
+nav a:focus,
+nav a:active,
+nav a:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.blue-btn {
+  background-color: var(--primary-color);
+  color: var(--white);
+  font-size: large;
+  font-weight: bold;
+  padding: 8px;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  border: none;
+  box-shadow: 5px 5px 2px var(--black);
+  opacity: 0.8;
+}
+
+.blue-btn:focus {
+  outline: none;
+}
+
+.blue-btn:active {
+  background-color: var(--accent-color);
+  scale: 1.03;
+  box-shadow: 3px 5px 0px var(--black);
+}
+
+.background-img {
+  margin-top: 10px;
+  background-image: url("/assets/images/splash-icon.jpg");
+  background-size: cover;
+  width: 100%;
+  max-height: 90dvh;
+  height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  line-height: 60px;
+}
+
+.welcome-text {
+  text-align: center;
+  color: var(--white);
+}
+
+.signup-btn {
+  align-items: center;
+  position: absolute;
+  bottom: 10%;
+}
+
+.signup-btn button {
+  padding: 9px;
+  font-size: medium;
+}
+
+.form-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.sign-in-form {
+  width: 350px;
+  margin: 35px 10px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--black);
+  box-shadow: -5px 5px 2.5px var(--black);
+  border-radius: 15px;
+}
+.form-heading {
+  margin: 30px 10px;
+  text-align: center;
+  color: var(--primary-color);
+}
+.input-label {
+  font-weight: bold;
+  color: var(--black);
+}
+
+.input {
+  border-radius: 7px;
+  border: 1px solid var(--black);
+  font-size: larger;
+  padding: 10px 5px;
+  background-color: var(--white);
+  opacity: 0.4;
+  box-shadow: 5px 5px 2px var(--black);
+}
+
+.input:focus {
+  outline: none;
+  border: 2px solid var(--accent-color);
+  opacity: 0.8;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px;
+}
+
+.input-container input {
+}
+main {
+  flex: 1;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  align-items: center;
+}
+.section-search {
+  max-width: 100%;
+  background-color: red;
+  padding: 10px;
+}
+.input-search-container {
+  width: 90%;
+  display: flex;
+  column-gap: 15px;
+  padding: 0px;
+}
+
+.search {
+  padding: 10px 5px;
+  margin: 0;
+}
+
+#input-first-name:focus-within label,
+#input-last-name:focus-within label,
+#input-password:focus-within label,
+#input-confirm-password:focus-within label,
+#input-tel:focus-within label {
+  color: var(--accent-color);
+}
+
+.contacts-section {
+  margin: 20px 5px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px;
+  background-color: green;
+  align-items: center;
+  justify-content: center;
+}
+.input-search-container {
+  padding: 5px 15px;
+}
+.error-text {
+  color: red;
+  text-align: center;
+  align-self: center;
+}
+@media screen and (max-width: 768px) {
+  .hide-on-mobile {
+    display: none;
+  }
+
+  .sign-in-form {
+    width: 100%;
+    border: none;
+    box-shadow: none;
+  }
+
+  .input-container {
+    width: 90%;
+  }
+}
