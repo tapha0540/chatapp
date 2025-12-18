@@ -93,10 +93,6 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         <input type="password" class="form-control" id="password" name="password" aria-describedby="emailHelp" placeholder="XXXX" minlength="4" required>
         <small id="emailHelp" class="form-text text-muted">Vos données seront privées.</small>
       </div>
-      <div class="form-group">
-        <label for="confirm-password" class="py-1">Confirmation</label>
-        <input type="password" class="form-control" name="confirm-password" id="confirm-password" placeholder="****" required minlength="4">
-      </div>
       <?php if (isset($message)): ?>
         <p class="text-center <?= $success ? 'text-success'  : 'text-danger' ?>"><?= $message ?></p>
       <?php endif; ?>

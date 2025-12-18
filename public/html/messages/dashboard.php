@@ -19,10 +19,11 @@ if ($_SERVER['REQUEST_METHOD'] == "GET" && isset($_GET['search'])) {
     SELECT id, first_name, last_name, phone, status
     FROM users
     WHERE
-        id != :user_id AND
+        id != :user_id AND (
         first_name LIKE CONCAT('%', :q, '%')
         OR last_name LIKE CONCAT('%', :q, '%')
         OR phone LIKE CONCAT('%', :q, '%')
+      )
     ORDER BY first_name, last_name
     LIMIT 20;
     ";
@@ -39,14 +40,13 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
   try {
     $user2Id = $_POST['user2_id'];
     $sql = "
-    INSERT INTO 
+    INSERT INTO
     conversations(user1_id, user2_id)
     VALUES (?, ?)
     ";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([max($userId, $user2Id), min($userId, $user2Id)]);
   } catch (Exception $e) {
-    echo $e->getMessage();
     error_log("Error while adding a conversations to the database: " . $e->getMessage(), 1, $logFilePath);
     $insertConversationError = "Erreur coté serveur !";
   }
@@ -66,7 +66,7 @@ try {
 
   $stmt = $pdo->prepare($sql);
   $stmt->execute(["user_id" => $userId]);
-  $conversations = $stmt->fetchAll(PDO::FETCH_ASSOC);
+  $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (Exception $e) {
   $error = "Erreur coté serveur";
   error_log("Error while fetching contacts from database: " . $e->getMessage(), 1, $logFilePath);
@@ -103,7 +103,7 @@ try {
             <div class="collapse" id="result-collapse">
               <div class="d-flex flex-column row-gap-3 px-5">
                 <?php foreach ($searchResults as $user): ?>
-                  <form method="post" action="dashboard.php" class="form-inline card d-flex flex-row align-items-center p-2 mx-3">
+                  <form method="post" action="dashboard.php" class="form-inline card d-flex flex-row align-items-center p-2 mx-3 border-primary shadom-lg" style="box-shadow: 0 0 10px #ededed;">
                     <div class="col">
                       <h3 class="text-primary text-left">
                         <?= htmlspecialchars($user['first_name']) ?>
@@ -112,11 +112,9 @@ try {
                         <?= htmlspecialchars($user['phone']) ?>
                       </small>
                     </div>
-
                     <input type="hidden" name="user2_id" value="<?= (int)$user['id'] ?>">
-
                     <button type="submit" class="btn btn-outline-primary my-3">
-                      Message
+                      + Ajouter
                     </button>
                   </form>
                 <?php endforeach; ?>
@@ -130,18 +128,25 @@ try {
     </section>
     <section class="mt-4">
       <h2 class="ms-3">Contacts</h2>
-      <div class="container d-flex flex-column row-gap-2">
-        <?php if (isset($conversations) && count($conversations) > 0): ?>
-          <?php foreach ($conversations as $conversation): ?>
-            <div class="">x</div>
+      <?php if (isset($users) && count($users) > 0): ?>
+        <div class="container d-flex flex-column row-gap-2">
+          <?php foreach ($users as $user): ?>
+            <a href="private_chat.php" class="card d-flex flex-row justify-content-between mx-4 rounded-4 border-primary text-decoration-none" style="box-shadow: 0 0 10px #ededed;">
+              <div class="d-flex flex-column row-gap-1 p-2 mx-1">
+                <h4><?= htmlspecialchars($user['first_name']) ?> <?= htmlspecialchars($user['last_name']) ?></h4>
+                <small><?= htmlspecialchars($user['phone']) ?></small>
+              </div>
+              <div class="d-flex align-self-center mx-2" style="background-color: transparent; width: 40px; height: 40px; border-radius: 50%;border: 5px solid green;">
+              </div>
+            </a>
           <?php endforeach; ?>
-        <?php else: ?>
-          <h4 class="text-center mt-5 text-primary">Vous n'avez pas de conversations.</h4>
-          <?php if (isset($error)): ?>
-            <h2 class="text-center text-danger"><?= $error ?></h2>
-          <?php endif; ?>
+        </div>
+      <?php else: ?>
+        <h4 class="text-center mt-5 text-primary">Vous n'avez pas de conversations.</h4>
+        <?php if (isset($error)): ?>
+          <h2 class="text-center text-danger"><?= $error ?></h2>
         <?php endif; ?>
-      </div>
+      <?php endif; ?>
     </section>
   </main>
 
