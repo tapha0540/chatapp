@@ -128,10 +128,10 @@ try {
     </section>
     <section class="mt-4">
       <h2 class="ms-3">Contacts</h2>
-      <?php if (isset($users) && count($users) > 0): ?>
+      <?php if (!empty($users)): ?>
         <div class="container d-flex flex-column row-gap-2">
           <?php foreach ($users as $user): ?>
-            <form action="private_chat.php" method="post" class="d-flex $arrayName = array('' => , );" style="width: 100vw;">
+            <form action="private_chat.php" method="get" class="d-flex" style="width: 100vw;">
               <button type="submit" class="btn btn-outline-primary d-flex flex-row justify-content-between mx-5 rounded-4 border-primary" style="width: 80%; box-shadow: 0 0 10px #ededed;">
                 <div class="d-flex flex-column row-gap-1 p-2 mx-1">
                   <h4><?= htmlspecialchars($user['first_name']) ?> <?= htmlspecialchars($user['last_name']) ?></h4>
