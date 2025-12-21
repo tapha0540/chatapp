@@ -7,7 +7,7 @@ if (!isset($_SESSION['user_id'])) {
 $userId = $_SESSION['user_id'] ?? "";
 $firstName = $_SESSION['first_name'] ?? "";
 $lastName = $_SESSION['last_name'] ?? "";
-$phoneNumbe = $_SESSION['tel'] ?? "";
+$phoneNumber = $_SESSION['tel'] ?? "";
 $logFilePath = "../../../app/logs/errors_logs.log";
 // for search 
 // import pdo
@@ -131,14 +131,17 @@ try {
       <?php if (isset($users) && count($users) > 0): ?>
         <div class="container d-flex flex-column row-gap-2">
           <?php foreach ($users as $user): ?>
-            <a href="private_chat.php" class="card d-flex flex-row justify-content-between mx-4 rounded-4 border-primary text-decoration-none" style="box-shadow: 0 0 10px #ededed;">
-              <div class="d-flex flex-column row-gap-1 p-2 mx-1">
-                <h4><?= htmlspecialchars($user['first_name']) ?> <?= htmlspecialchars($user['last_name']) ?></h4>
-                <small><?= htmlspecialchars($user['phone']) ?></small>
-              </div>
-              <div class="d-flex align-self-center mx-2" style="background-color: transparent; width: 40px; height: 40px; border-radius: 50%;border: 5px solid green;">
-              </div>
-            </a>
+            <form action="private_chat.php" method="post" class="d-flex $arrayName = array('' => , );" style="width: 100vw;">
+              <button type="submit" class="btn btn-outline-primary d-flex flex-row justify-content-between mx-5 rounded-4 border-primary" style="width: 80%; box-shadow: 0 0 10px #ededed;">
+                <div class="d-flex flex-column row-gap-1 p-2 mx-1">
+                  <h4><?= htmlspecialchars($user['first_name']) ?> <?= htmlspecialchars($user['last_name']) ?></h4>
+                  <small><?= htmlspecialchars($user['phone']) ?></small>
+                </div>
+                <div class="d-flex align-self-center mx-2" style="background-color: transparent; width: 40px; height: 40px; border-radius: 50%;border: 5px solid green;"></div>
+                <input class="d-none" type="hidden" name="user_id" value="<?= htmlspecialchars($userId) ?>" />
+                <input class="d-none" type="hidden" name="contact_id" value="<?= htmlspecialchars($user['id']) ?>" />
+              </button>
+            </form>
           <?php endforeach; ?>
         </div>
       <?php else: ?>
